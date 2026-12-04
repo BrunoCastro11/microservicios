@@ -1,0 +1,32 @@
+services:
+  - type: web
+    name: usuarios-service
+    runtime: docker
+    plan: free
+    dockerfilePath: ./usuarios-service/Dockerfile
+    dockerContext: ./usuarios-service
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: neon
+      - key: NEON_DB_URL
+        sync: false
+      - key: NEON_DB_USER
+        sync: false
+      - key: NEON_DB_PASSWORD
+        sync: false
+
+  - type: web
+    name: calificaciones-service
+    runtime: docker
+    plan: free
+    dockerfilePath: ./calificaciones-service/Dockerfile
+    dockerContext: ./calificaciones-service
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: neon
+      - key: NEON_DB_URL
+        sync: false
+      - key: NEON_DB_USER
+        sync: false
+      - key: NEON_DB_PASSWORD
+        sync: false

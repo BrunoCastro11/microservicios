@@ -1,0 +1,15 @@
+Copia el contenido de esta carpeta sobre la raiz de tu proyecto (microservicios-main),
+aceptando reemplazar los archivos existentes.
+
+Archivos incluidos:
+- render.yaml                       -> en la raiz del repositorio
+- .gitignore                        -> en la raiz del repositorio
+- <servicio>/Dockerfile             -> nuevo, en cada servicio
+- <servicio>/src/main/resources/application.properties        -> server.port=${PORT:...}
+- <servicio>/src/main/resources/application-neon.properties   -> usa variables de entorno
+
+Variables a ingresar en Render (Blueprint las pide al crear):
+NEON_DB_URL, NEON_DB_USER, NEON_DB_PASSWORD
+(SPRING_PROFILES_ACTIVE=neon ya viene en render.yaml)
+
+Recuerda resetear la contrasena de Neon, ya que estaba expuesta en texto plano.
